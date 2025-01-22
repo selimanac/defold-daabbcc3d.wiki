@@ -1,17 +1,17 @@
 
 **See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
 
-### daabbcc.query_aabb(`group_id`, `x`, `y`, `width`, `height`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc.query_aabb(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
 
 Query the possible overlaps using raw AABB. 
 
 **Parameters**
 
 * `group_id` (uint8) - Group ID
-* `x` (float) -  X position of AABB.
-* `y` (float) - Y position of AABB.
+* `position` (vector3) - Position of AABB.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) -  Height of AABB.
+* `depth` (uint32) - Depth of AABB.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 
@@ -35,12 +35,11 @@ local collision_bits = {
 	ALL         = bit.bnot(0)  -- -1 for all results
 }
 local mask_bits = bit.bor(collision_bits.ENEMY, collision_bits.ITEM) -- Example masks
-local x = 0
-local y = 0
+local position = vmath.vector3(10)
 local width = 50
 local height = 50
 
-local result, count =  daabbcc.query_aabb(group_id, x, y, width, height, mask_bits)
+local result, count =  daabbcc.query_aabb(group_id, position, width, height, depth, mask_bits)
 
 if result then
 	for i = 1, count do
@@ -99,7 +98,7 @@ end
 
 ---
 
-### daabbcc.query_aabb_sort(`group_id`, `x`, `y`, `width`, `height`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc.query_aabb_sort(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
 
 Query possible overlaps using a raw AABB.
 Returns a result table with AABB IDs and distances, ordered from closest to farthest.
@@ -107,10 +106,10 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 **Parameters**
 
 * `group_id` (uint8) - Group ID
-* `x` (float) -  X position of AABB.
-* `y` (float) - Y position of AABB.
+* `position` (vector3) - Position of AABB.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) -  Height of AABB.
+*  `depth` (uint32) - Depth of AABB.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 
@@ -123,7 +122,7 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 
 ```lua
 
-local result, count =  daabbcc.query_aabb_sort(group_id, x, y, width, height)
+local result, count =  daabbcc.query_aabb_sort(group_id, position, width, height, depth)
 
 if result then
 	for i = 1, count do

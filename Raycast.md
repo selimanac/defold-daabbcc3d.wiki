@@ -1,17 +1,15 @@
 
 **See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
 
-### daabbcc.raycast(`group_id`, `start_x`, `start_y`, `end_x`, `end_y`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc.raycast(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
 
 Perform ray casts against the group.
 
 **Parameters**
 
 * `group_id` (uint8) - Group ID
-* `start_x` (float) - Ray start position X.
-* `start_y` (float) - Ray start position Y.
-* `end_x` (float) -  Ray end position X.
-* `end_y` (float) - Ray end position Y.
+* `start_position` (vector3) - Ray start position.
+* `end_position` (vector3) - Ray end position.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 
@@ -32,11 +30,12 @@ local collision_bits = {
 	ITEM        = 4,
 	ALL         = bit.bnot(0)  -- -1 for all results
 }
+
 local mask_bits = bit.bor(collision_bits.ENEMY, collision_bits.ITEM)
 local ray_start = vmath.vector3(0, 0, 0)
 local ray_end = vmath.vector3(365, 370, 0)
 
-local result, count =  daabbcc.raycast(group_id, start_x, start_y, end_x, end_y, mask_bits)
+local result, count =  daabbcc.raycast(group_id, ray_start, ray_end, mask_bits)
 
 if result then
 	for i = 1, count do
@@ -49,7 +48,7 @@ end
 ---
 
 
-### daabbcc.raycast_sort(`group_id`, `start_x`, `start_y`, `end_x`, `end_y`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc.raycast_sort(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
 
 Perform ray casts against the group.
 Returns a result table with AABB IDs and distances, ordered from closest to farthest.
@@ -57,10 +56,8 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 **Parameters**
 
 * `group_id` (uint8) - Group ID
-* `start_x` (float) - Ray start position X.
-* `start_y` (float) - Ray start position Y.
-* `end_x` (float) -  Ray end position X.
-* `end_y` (float) - Ray end position Y.
+* `start_position` (vector3) - Ray start position.
+* `end_position` (vector3) - Ray end position.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 
@@ -79,7 +76,7 @@ local group_id = aabb.new_group()
 local ray_start = vmath.vector3(0, 0, 0)
 local ray_end = vmath.vector3(365, 370, 0)
 
-local result, count =  daabbcc.raycast_sort(group_id, start_x, start_y, end_x, end_y)
+local result, count =  daabbcc.raycast_sort(group_id, ray_start, ray_end)
 
 if result then
 	for i = 1, count do

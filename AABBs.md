@@ -3,17 +3,17 @@
 
 For objects that are static or infrequently moving, it is recommended to use `daabbcc.insert_aabb()` instead of `daabbcc.insert_gameobject()` to avoid unnecessary calculations.
 
-### daabbcc.insert_aabb(`group_id`,`x`,`y`,`width`,`height`,`[category_bit]`)
+### daabbcc.insert_aabb(`group_id`,`position`,`width`,`height`,`depth`,`[category_bit]`)
 
 Insert AABB into the group.
 
 **Parameters**
 
 * `group_id` (uint8) - Group ID
-* `x` (float) - x position of AABB.
-* `y` (float) - y position of AABB.
+* `position` (vector3) - Position of AABB.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) - Height of AABB.
+* `depth` (uint32) - Depth of AABB.
 * `category_bit` (uint64)[optional] - Single category bit which aabb belongs to. Default is **all**
 
 **Returns**
@@ -30,27 +30,22 @@ local collision_bits = {
 	ENEMY       = 2, 
 	ITEM        = 4
 }
+
 local x = 0
 local y = 0
 local width = 50
 local height = 50
+local depth = 50
+local position  = go.get_position(".")
 local group_id = aabb.new_group()
 
-local aabb_id = daabbcc.insert_aabb(group_id, x, y, width, height, collision_bits.PLAYER)
-
--- OR --
-
-self.pos = go.get_position(".")
-self.size = go.get("#sprite", "size")
-self.group_id = aabb.new_group()
-
-self.aabb_id = aabb.insert_aabb(self.group_id, self.pos.x , self.pos.y, self.size.x, self.size.y, collision_bits.PLAYER)
+local aabb_id = daabbcc.insert_aabb(group_id, position, width, height, depth, collision_bits.PLAYER)
 
 ```
 
 ---
 
-### daabbcc.insert_gameobject(`group_id`,`go_url`,`width`,`height`,`[category_bit]`,`[get_world_position]`)
+### daabbcc.insert_gameobject(`group_id`,`go_url`,`width`,`height`,`depth`,`[category_bit]`,`[get_world_position]`)
 
 Insert Gameobject and the associated AABB into a group.
 Most suitable for constantly moving gameobjects. If your gameobject is static then use `daabbcc.insert_aabb()` instead.
@@ -61,6 +56,7 @@ Most suitable for constantly moving gameobjects. If your gameobject is static th
 * `go_url` (msg.URL) - URL of Gameobject.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) -  Height of AABB.
+* `depth` (uint32) - Depth of AABB.
 * `category_bit` (uint64)[optional] - Single category bit which aabb belongs to. Default is **all**
 * `get_world_position` (bool)[optional] - Get world position of gameobject. Default is **false**
 
@@ -81,15 +77,16 @@ local collision_bits = {
 local go_url = msg.url("/go")
 local width = 50
 local height = 50
+local depth = 50
 local group_id = aabb.new_group()
 
-local aabb_id = daabbcc.insert_gameobject(group_id, go_url, width, height, collision_bits.ENEMY, false)
+local aabb_id = daabbcc.insert_gameobject(group_id, go_url, width, height, depth, collision_bits.ENEMY, false)
 
 ```
 
 ---
 
-### daabbcc.update_aabb(`group_id`,`aabb_id`,`x`, `y`, `width`,`height`)
+### daabbcc.update_aabb(`group_id`,`aabb_id`,`position`, `width`,`height` ,`depth`)
 
 Updates the AABB position and size when you change its position or/and size.
 Gameobject AABB positions will be overwritten by internal update when it is set.
@@ -98,10 +95,10 @@ Gameobject AABB positions will be overwritten by internal update when it is set.
 
 * `group_id` (uint8) - Group ID
 * `aabb_id` (int32) - AABB ID.
-* `x` (float) - X position of AABB.
-* `y` (float) - Y position of AABB.
+* `position` (vector3) - Position of AABB.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) -  Height of AABB.
+* `depth` (uint32) - Depth of AABB.
 
 **Example**
 
@@ -111,21 +108,22 @@ local x = 0
 local y = 0
 local width = 50
 local height = 50
+local depth = 50
+local position = vmath.vector3()
 local group_id = aabb.new_group()
-local aabb_id = aabb.insert_aabb(group_id, x, y, width, height)
+local aabb_id = aabb.insert_aabb(group_id, position, width, height, depth)
 
-local new_x = 10
-local new_y = 10
+local position = vmath.vector3(5)
 local new_width = 60
 local new_height = 60
-
-daabbcc.update(group_id, aabb_id, new_x, new_y, new_width, new_height)
+local new_depth = 60
+daabbcc.update(group_id, aabb_id, new_position, new_width, new_height, new_depth)
 
 ```
 
 ---
 
-### daabbcc.update_gameobject_size(`group_id`, `aabb_id`, `width`, `height`)
+### daabbcc.update_gameobject_size(`group_id`, `aabb_id`, `width`, `height` ,`depth)
 
 Updates the AABB size related to the Gameobject.
 
@@ -135,7 +133,7 @@ Updates the AABB size related to the Gameobject.
 * `aabb_id` (int32) - AABB ID.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) - Height of AABB.
-
+* `depth` (uint32) - Depth of AABB.
 
 **Example**
 
@@ -144,13 +142,14 @@ Updates the AABB size related to the Gameobject.
 local go_url = msg.url("/go")
 local width = 50
 local height = 50
+local depth = 50
 local group_id = aabb.new_group()
-local aabb_id = aabb.insert_gameobject(group_id, go_url, width, height)
+local aabb_id = aabb.insert_gameobject(group_id, go_url, width, height, depth)
 	
 local new_width = 60
 local new_height = 60
-
-daabbcc.update_gameobject_size(group_id, aabb_id, new_width, new_height)
+local new_depth = 60
+daabbcc.update_gameobject_size(group_id, aabb_id, new_width, new_height, new_depth)
 
 ```
 
