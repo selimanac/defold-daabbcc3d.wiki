@@ -6,18 +6,20 @@ Manifold contains detailed information on how AABBs or rays collide with each ot
 
 **Parameters**
 - `id` - AABB ID
-- `contact_point_x` and `contact_point_y` - Contact point positions
-- `normal_x` and `normal_y` - Contact point normal
+- `contact_point_x`, `contact_point_y`  and `contact_point_z` - Contact point positions
+- `normal_x`, `normal_y` and `normal_z` - Contact point normal
 - `depth` - Depth of the collision. This is only available for AABB queries. The raycast result is always 0.
 - `distance` - Distance between the centers of two AABBs. Raycast distance is measured from the ray's start point.
 
 ```lua
 { 
   id = 5,
-  contact_point_x = 20,
-  contact_point_y = -9.5,
+  contact_point_x = 0.3,
+  contact_point_y = 0.3,
+  contact_point_z = 0.3,
   normal_x = 1,
   normal_y = 0,
+  normal_z = 0,
   depth = 1.2,
   distance = 41.112651824951
 }
