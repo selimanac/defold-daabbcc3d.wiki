@@ -31,9 +31,9 @@ Each AABB can belong to a single category bit. The category bit is optional; if 
 
 ```lua
 
-local group_id = daabbcc.insert_aabb(group_id, position, width, height, depth, collision_bits.PLAYER)
+local group_id = daabbcc3d.insert_aabb(group_id, position, width, height, depth, collision_bits.PLAYER)
 
-local group_id = daabbcc.insert_gameobject(group_id, go_url, width, height, depth, collision_bits.ENEMY)
+local group_id = daabbcc3d.insert_gameobject(group_id, go_url, width, height, depth, collision_bits.ENEMY)
 
 ```
 
@@ -46,9 +46,9 @@ You can use the `bit.bor()` bitwise operator to combine multiple masks in the qu
 -- Mask bits to use with queries or raycast
 local mask_bits = bit.bor(collision_bits.ENEMY, collision_bits.ITEM)
 
-local result, count =  daabbcc.query_aabb(group_id, position, width, height, depth, mask_bits)
-local result, count =  daabbcc.query_id_sort(group_id, aabb_id, mask_bits)
-local result, count =  daabbcc.raycast_sort(group_id, ray_start_position, ray_end_position, mask_bits)
+local result, count =  daabbcc3d.query_aabb(group_id, position, width, height, depth, mask_bits)
+local result, count =  daabbcc3d.query_id_sort(group_id, aabb_id, mask_bits)
+local result, count =  daabbcc3d.raycast_sort(group_id, ray_start_position, ray_end_position, mask_bits)
 
 ```
 

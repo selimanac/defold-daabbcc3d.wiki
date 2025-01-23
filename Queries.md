@@ -1,7 +1,7 @@
 
 **See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
 
-### daabbcc.query_aabb(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.query_aabb(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
 
 Query the possible overlaps using raw AABB. 
 
@@ -40,7 +40,7 @@ local width = 50
 local height = 50
 local depth = 50
 
-local result, count =  daabbcc.query_aabb(group_id, position, width, height, depth, mask_bits)
+local result, count =  daabbcc3d.query_aabb(group_id, position, width, height, depth, mask_bits)
 
 if result then
 	for i = 1, count do
@@ -52,7 +52,7 @@ end
 
 ---
 
-### daabbcc.query_id(`group_id`, `aabb_id`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.query_id(`group_id`, `aabb_id`, `[mask_bits]`, `[get_manifold]`)
 
 Query the possible overlaps using AABB ID.
 
@@ -87,7 +87,7 @@ local height = 50
 local go_url = msg.url("/go")
 local aabb_id = aabb.insert_gameobject(group_id, go_url, width, height)
 
-local result, count =  daabbcc.query_id(group_id, aabb_id, mask_bits)
+local result, count =  daabbcc3d.query_id(group_id, aabb_id, mask_bits)
 
 if result then
 	for i = 1, count do
@@ -99,7 +99,7 @@ end
 
 ---
 
-### daabbcc.query_aabb_sort(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.query_aabb_sort(`group_id`, `position`, `width`, `height`, `depth`, `[mask_bits]`, `[get_manifold]`)
 
 Query possible overlaps using a raw AABB.
 Returns a result table with AABB IDs and distances, ordered from closest to farthest.
@@ -123,7 +123,7 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 
 ```lua
 
-local result, count =  daabbcc.query_aabb_sort(group_id, position, width, height, depth)
+local result, count =  daabbcc3d.query_aabb_sort(group_id, position, width, height, depth)
 
 if result then
 	for i = 1, count do
@@ -134,7 +134,7 @@ end
 ```
 ---
 
-### daabbcc.query_id_sort(`group_id`, `aabb_id`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.query_id_sort(`group_id`, `aabb_id`, `[mask_bits]`, `[get_manifold]`)
 
 Query the possible overlaps using AABB ID.
 Returns a result table with IDs and distances, ordered from closest to farthest.
@@ -155,7 +155,7 @@ Returns a result table with IDs and distances, ordered from closest to farthest.
 
 ```lua
 
-local result, count =  daabbcc.query_id_sort(group_id, aabb_id)
+local result, count =  daabbcc3d.query_id_sort(group_id, aabb_id)
 
 if result then
 	for i = 1, count do

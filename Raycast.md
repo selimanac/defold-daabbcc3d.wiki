@@ -1,7 +1,7 @@
 
 **See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
 
-### daabbcc.raycast(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.raycast(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
 
 Perform ray casts against the group.
 
@@ -35,7 +35,7 @@ local mask_bits = bit.bor(collision_bits.ENEMY, collision_bits.ITEM)
 local ray_start = vmath.vector3(0, 0, 0)
 local ray_end = vmath.vector3(365, 370, 0)
 
-local result, count =  daabbcc.raycast(group_id, ray_start, ray_end, mask_bits)
+local result, count =  daabbcc3d.raycast(group_id, ray_start, ray_end, mask_bits)
 
 if result then
 	for i = 1, count do
@@ -48,7 +48,7 @@ end
 ---
 
 
-### daabbcc.raycast_sort(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
+### daabbcc3d.raycast_sort(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
 
 Perform ray casts against the group.
 Returns a result table with AABB IDs and distances, ordered from closest to farthest.
@@ -76,7 +76,7 @@ local group_id = aabb.new_group()
 local ray_start = vmath.vector3(0, 0, 0)
 local ray_end = vmath.vector3(365, 370, 0)
 
-local result, count =  daabbcc.raycast_sort(group_id, ray_start, ray_end)
+local result, count =  daabbcc3d.raycast_sort(group_id, ray_start, ray_end)
 
 if result then
 	for i = 1, count do

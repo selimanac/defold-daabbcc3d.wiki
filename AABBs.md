@@ -1,9 +1,9 @@
 
 **See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
 
-For objects that are static or infrequently moving, it is recommended to use `daabbcc.insert_aabb()` instead of `daabbcc.insert_gameobject()` to avoid unnecessary calculations.
+For objects that are static or infrequently moving, it is recommended to use `daabbcc3d.insert_aabb()` instead of `daabbcc3d.insert_gameobject()` to avoid unnecessary calculations.
 
-### daabbcc.insert_aabb(`group_id`,`position`,`width`,`height`,`depth`,`[category_bit]`)
+### daabbcc3d.insert_aabb(`group_id`,`position`,`width`,`height`,`depth`,`[category_bit]`)
 
 Insert AABB into the group.
 
@@ -37,16 +37,16 @@ local depth = 50
 local position  = go.get_position(".")
 local group_id = aabb.new_group()
 
-local aabb_id = daabbcc.insert_aabb(group_id, position, width, height, depth, collision_bits.PLAYER)
+local aabb_id = daabbcc3d.insert_aabb(group_id, position, width, height, depth, collision_bits.PLAYER)
 
 ```
 
 ---
 
-### daabbcc.insert_gameobject(`group_id`,`go_url`,`width`,`height`,`depth`,`[category_bit]`,`[get_world_position]`)
+### daabbcc3d.insert_gameobject(`group_id`,`go_url`,`width`,`height`,`depth`,`[category_bit]`,`[get_world_position]`)
 
 Insert Gameobject and the associated AABB into a group.
-Most suitable for constantly moving gameobjects. If your gameobject is static then use `daabbcc.insert_aabb()` instead.
+Most suitable for constantly moving gameobjects. If your gameobject is static then use `daabbcc3d.insert_aabb()` instead.
 
 **Parameters**
 
@@ -78,13 +78,13 @@ local height = 50
 local depth = 50
 local group_id = aabb.new_group()
 
-local aabb_id = daabbcc.insert_gameobject(group_id, go_url, width, height, depth, collision_bits.ENEMY, false)
+local aabb_id = daabbcc3d.insert_gameobject(group_id, go_url, width, height, depth, collision_bits.ENEMY, false)
 
 ```
 
 ---
 
-### daabbcc.update_aabb(`group_id`,`aabb_id`,`position`, `width`,`height` ,`depth`)
+### daabbcc3d.update_aabb(`group_id`,`aabb_id`,`position`, `width`,`height` ,`depth`)
 
 Updates the AABB position and size when you change its position or/and size.
 Gameobject AABB positions will be overwritten by internal update when it is set.
@@ -113,13 +113,13 @@ local position = vmath.vector3(5)
 local new_width = 60
 local new_height = 60
 local new_depth = 60
-daabbcc.update(group_id, aabb_id, new_position, new_width, new_height, new_depth)
+daabbcc3d.update(group_id, aabb_id, new_position, new_width, new_height, new_depth)
 
 ```
 
 ---
 
-### daabbcc.update_gameobject_size(`group_id`, `aabb_id`, `width`, `height` ,`depth)
+### daabbcc3d.update_gameobject_size(`group_id`, `aabb_id`, `width`, `height` ,`depth)
 
 Updates the AABB size related to the Gameobject.
 
@@ -145,13 +145,13 @@ local aabb_id = aabb.insert_gameobject(group_id, go_url, width, height, depth)
 local new_width = 60
 local new_height = 60
 local new_depth = 60
-daabbcc.update_gameobject_size(group_id, aabb_id, new_width, new_height, new_depth)
+daabbcc3d.update_gameobject_size(group_id, aabb_id, new_width, new_height, new_depth)
 
 ```
 
 ---
 
-### daabbcc.remove(`group_id`, `aabb_id`)
+### daabbcc3d.remove(`group_id`, `aabb_id`)
 
 Removes the AABB and Gameobject from group.
 
@@ -170,7 +170,7 @@ local height = 50
 local group_id = aabb.new_group()
 local aabb_id = aabb.insert_gameobject(group_id, go_url, width, height)
 
-daabbcc.remove(group_id, aabb_id)
+daabbcc3d.remove(group_id, aabb_id)
 
 ```
 
