@@ -38,6 +38,7 @@ local mask_bits = bit.bor(collision_bits.ENEMY, collision_bits.ITEM) -- Example 
 local position = vmath.vector3(10)
 local width = 50
 local height = 50
+local depth = 50
 
 local result, count =  daabbcc.query_aabb(group_id, position, width, height, depth, mask_bits)
 
@@ -109,7 +110,7 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 * `position` (vector3) - Position of AABB.
 * `width` (uint32) -  Width of AABB.
 * `height` (uint32) -  Height of AABB.
-*  `depth` (uint32) - Depth of AABB.
+* `depth` (uint32) - Depth of AABB.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 

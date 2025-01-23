@@ -31,8 +31,6 @@ local collision_bits = {
 	ITEM        = 4
 }
 
-local x = 0
-local y = 0
 local width = 50
 local height = 50
 local depth = 50
@@ -104,8 +102,6 @@ Gameobject AABB positions will be overwritten by internal update when it is set.
 
 ```lua
 
-local x = 0
-local y = 0
 local width = 50
 local height = 50
 local depth = 50
