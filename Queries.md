@@ -9,9 +9,9 @@ Query the possible overlaps using raw AABB.
 
 * `group_id` (uint8) - Group ID
 * `position` (vector3) - Position of AABB.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) -  Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) -  Height of AABB.
+* `depth` (float) - Depth of AABB.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 
@@ -108,9 +108,9 @@ Returns a result table with AABB IDs and distances, ordered from closest to fart
 
 * `group_id` (uint8) - Group ID
 * `position` (vector3) - Position of AABB.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) -  Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) -  Height of AABB.
+* `depth` (float) - Depth of AABB.
 * `mask_bits` (uint64)[optional] - Default is **all**
 * `get_manifold` (boolean)[optional] -  Get collision manifold. Default is **false**
 

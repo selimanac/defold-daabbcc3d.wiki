@@ -11,9 +11,9 @@ Insert AABB into the group.
 
 * `group_id` (uint8) - Group ID
 * `position` (vector3) - Position of AABB.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) - Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) - Height of AABB.
+* `depth` (float) - Depth of AABB.
 * `category_bit` (uint64)[optional] - Single category bit which aabb belongs to. Default is **all**
 
 **Returns**
@@ -52,9 +52,9 @@ Most suitable for constantly moving gameobjects. If your gameobject is static th
 
 * `group_id` (uint8) - Group ID
 * `go_url` (msg.URL) - URL of Gameobject.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) -  Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) -  Height of AABB.
+* `depth` (float) - Depth of AABB.
 * `category_bit` (uint64)[optional] - Single category bit which aabb belongs to. Default is **all**
 * `get_world_position` (bool)[optional] - Get world position of gameobject. Default is **false**
 
@@ -94,9 +94,9 @@ Gameobject AABB positions will be overwritten by internal update when it is set.
 * `group_id` (uint8) - Group ID
 * `aabb_id` (int32) - AABB ID.
 * `position` (vector3) - Position of AABB.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) -  Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) -  Height of AABB.
+* `depth` (float) - Depth of AABB.
 
 **Example**
 
@@ -127,9 +127,9 @@ Updates the AABB size related to the Gameobject.
 
 * `group_id` (uint8) - Group ID
 * `aabb_id` (int32) - AABB ID.
-* `width` (uint32) -  Width of AABB.
-* `height` (uint32) - Height of AABB.
-* `depth` (uint32) - Depth of AABB.
+* `width` (float) -  Width of AABB.
+* `height` (float) - Height of AABB.
+* `depth` (float) - Depth of AABB.
 
 **Example**
 
