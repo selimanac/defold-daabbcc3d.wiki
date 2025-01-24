@@ -1,4 +1,4 @@
-Category and mask bits for collision filtering function similarly to [Group and Mask in Defold](https://defold.com/manuals/physics-groups/), operating only within a single [group](https://github.com/selimanac/defold-daabbcc/wiki/Groups).
+Category and mask bits for collision filtering function similarly to [Group and Mask in Defold](https://defold.com/manuals/physics-groups/), operating only within a single [group](https://github.com/selimanac/defold-daabbcc3d/wiki/Groups).
 
 
 Each category should be a **unique power of two**, ensuring clear and non-overlapping bitwise representations.

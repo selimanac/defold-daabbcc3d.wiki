@@ -5,7 +5,7 @@ Open your `game.project` file, select  `Project` and add a  `Dependencies` field
 
 >https://github.com/selimanac/defold-daabbcc3d/archive/refs/heads/main.zip
 
-or you can add stable versions from [releases](https://github.com/selimanac/defold-daabbcc/releases).  
+or you can add stable versions from [releases](https://github.com/selimanac/defold-daabbcc3d/releases).  
 
 
 ## Examples

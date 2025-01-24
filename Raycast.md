@@ -1,5 +1,5 @@
 
-**See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc/wiki/Category-and-Mask-Bits)**
+**See: [Category & Mask Bits](https://github.com/selimanac/defold-daabbcc3d/wiki/Category-and-Mask-Bits)**
 
 ### daabbcc3d.raycast(`group_id`, `start_position`, `end_position`, `[mask_bits]`, `[get_manifold]`)
 
