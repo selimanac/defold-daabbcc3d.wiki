@@ -28,4 +28,4 @@ validate_gameobjects = 0
 * `max_group_count` (uint8) - Maximum number of Groups. Default is 3.
 * `max_gameobject_count` (uint16) - The maximum number of gameobjects that can be added using [`daabbcc3d.insert_gameobject()`](https://github.com/selimanac/defold-daabbcc3d/wiki/AABBs#daabbccinsert_gameobjectgroup_idgo_urlwidthheightcategory_bit). Default is 128.
 * `max_query_count` (uint16) - Maximum number of [Query](https://github.com/selimanac/defold-daabbcc3d/wiki/Queries) result for **a single** AABB. Default is 32.
-* `validate_gameobjects` (bool-0/1) - Checks if the game object still exists in the update loop. If set to 0 (false), no validation is performed. If set to 1 (true), game objects are validated, automatically removed if invalid, and an error is logged.
+* `validate_gameobjects` (bool-0/1) -  Set to `1`(true) to enable per-frame validity checks on tracked game objects. When enabled, the extension automatically removes and logs an error for any game object that was deleted without calling `daabbcc.remove()`. Has a small per-frame cost proportional to the number of tracked objects.
